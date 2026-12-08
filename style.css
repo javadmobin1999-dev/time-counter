@@ -85,6 +85,11 @@ h1 {
     color: #777C86;
 }
 
+hr {
+    margin-top: 2rem;
+    border-radius: 50%;
+}
+
 /* LAST PUBLICATION DATE */
 
 .last-post {
