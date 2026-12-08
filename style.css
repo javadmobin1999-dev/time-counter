@@ -1,0 +1,112 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101114;
+    color: #E7E3DC;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+}
+
+/* SMALL TOP LABEL */
+
+.eyebrow {
+    color: #92939B;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+/* MAIN HEADING */
+
+h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: normal;
+    margin-bottom: 65px;
+    color: #E7E3DC;
+}
+
+/* SUBTITLE */
+
+.subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #92939B;
+    letter-spacing: 0.5px;
+    margin-top: -45px;
+    margin-bottom: 55px;
+}
+
+/* COUNTER */
+
+.counter {
+    display: flex;
+    justify-content: center;
+    gap: clamp(15px, 4vw, 55px);
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.time-unit span:first-child {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: normal;
+    color: #C9B99C;
+    font-variant-numeric: tabular-nums;
+}
+
+.label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #777C86;
+}
+
+/* LAST PUBLICATION DATE */
+
+.last-post {
+    margin-top: 65px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #777C86;
+    letter-spacing: 1px;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 500px) {
+    h1 {
+        margin-bottom: 45px;
+    }
+
+    .counter {
+        gap: 25px 20px;
+    }
+
+    .last-post {
+        margin-top: 45px;
+    }
+}
