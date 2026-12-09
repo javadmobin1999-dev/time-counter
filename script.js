@@ -1,5 +1,5 @@
 
-const WORKER_URL = "PASTE_YOUR_EXISTING_WORKER_URL_HERE";
+const WORKER_URL = "https://misty-mode-adpost-tracker2c.javadmobin1999.workers.dev/";
 
 const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
