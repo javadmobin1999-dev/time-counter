@@ -1,7 +1,8 @@
 
 const WORKER_URL = "https://misty-mode-adpost-tracker2c.javadmobin1999.workers.dev/";
 
-const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+// const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+const SEVEN_DAYS = 30 * 24 * 60 * 60 * 1000;
 
 // HTML ELEMENTS
 
