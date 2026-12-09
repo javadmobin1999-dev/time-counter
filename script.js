@@ -2,8 +2,7 @@
 const WORKER_URL = "https://misty-mode-adpost-tracker2c.javadmobin1999.workers.dev/";
 
  const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
-//const SEVEN_DAYS = 30 * 24 * 60 * 60 * 1000;
-
+// const SEVEN_DAYS = 30 * 24 * 60 * 60 * 1000; // this is Eru theme test
 // HTML ELEMENTS
 
 const daysElement = document.getElementById("days");
@@ -21,9 +20,13 @@ const themeColor = document.querySelector('meta[name="theme-color"]');
 // PUBLICATION DATE
 
 let lastPostDate = null;
+let manualTheme = "auto";
+
+const themeToggle = document.getElementById("theme-toggle");
 
 
 // THEME SWITCHING
+
 
 function updateTheme() {
 
@@ -31,7 +34,11 @@ function updateTheme() {
 
     const elapsed = Date.now() - lastPostDate.getTime();
 
-    const eruIsReigning = elapsed >= 0 && elapsed < SEVEN_DAYS;
+    const eruIsReigning = manualTheme === "eru"
+        ? true
+        : manualTheme === "melkor"
+            ? false
+            : elapsed >= 0 && elapsed < SEVEN_DAYS;
 
     if (eruIsReigning) {
 
@@ -43,7 +50,6 @@ function updateTheme() {
             "Light of Eärendil shines upon Middle-Earth";
 
         document.title = "Eru Reigns";
-
         themeColor.setAttribute("content", "#102F25");
 
     } else {
@@ -55,10 +61,29 @@ function updateTheme() {
         headlineElement.textContent = "The silence continues.";
 
         document.title = "The Silence Continues";
-
         themeColor.setAttribute("content", "#101114");
     }
+
+    themeToggle.title = "Theme: " +
+        manualTheme.charAt(0).toUpperCase() + manualTheme.slice(1);
 }
+
+
+// MANUAL THEME SWITCH
+
+themeToggle.addEventListener("click", () => {
+
+    if (manualTheme === "auto") {
+        manualTheme = "eru";
+    } else if (manualTheme === "eru") {
+        manualTheme = "melkor";
+    } else {
+        manualTheme = "auto";
+    }
+
+    updateTheme();
+});
+
 
 
 // COUNTER
