@@ -4,21 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Time Since</title>
+    <meta name="theme-color" content="#101114">
+    <title>The Silence Continues</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+
+<body class="melkor-mode">
 
     <main class="container">
-        <p class="eyebrow">MELKOR REIGNS.</p>
 
-        <h1>The silence continues.</h1>
+        <p class="eyebrow" id="eyebrow">MELKOR REIGNS.</p>
 
-        <p class="subtitle">
-        Since Ostadi last published a piece:
+        <h1 id="headline">The silence continues.</h1>
+
+        <p class="subtitle" id="subtitle">
+            Since Ostadi last published a piece:
         </p>
 
         <div class="counter">
+
             <div class="time-unit">
                 <span id="days">000</span>
                 <span class="label">DAYS</span>
@@ -38,15 +42,20 @@
                 <span id="seconds">00</span>
                 <span class="label">SECONDS</span>
             </div>
+
         </div>
 
-        <hr>
+        <div class="divider">
+            <span>✧</span>
+        </div>
 
         <p class="last-post">
             Last published: <span id="last-post-date">Loading...</span>
         </p>
+
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>

@@ -8,52 +8,96 @@
 }
 
 body {
-    background-color: #101114;
-    color: #E7E3DC;
-    font-family: Georgia, serif;
+    --background: #101114;
+    --text: #E7E3DC;
+    --accent: #C9B99C;
+    --muted: #777C86;
+    --eyebrow: #92939B;
+    --line: rgba(201, 185, 156, 0.35);
+
     min-height: 100vh;
+    padding: 40px 0;
 
     display: flex;
     justify-content: center;
     align-items: center;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: Georgia, serif;
+
+    transition:
+        background 1.2s ease,
+        color 1.2s ease;
+}
+
+/* ERU THEME */
+
+body.eru-mode {
+    --background: #102F25;
+    --text: #F1E9D4;
+    --accent: #D8BD7C;
+    --muted: #C2C5A9;
+    --eyebrow: #E0C98F;
+    --line: rgba(216, 189, 124, 0.55);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(91, 126, 79, 0.35),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 90% 85%,
+            rgba(177, 145, 75, 0.12),
+            transparent 45%
+        ),
+        #102F25;
 }
 
 /* MAIN CONTAINER */
 
 .container {
     width: 90%;
-    max-width: 900px;
+    max-width: 1150px;
     text-align: center;
 }
 
-/* SMALL TOP LABEL */
+/* TOP LABEL */
 
 .eyebrow {
-    color: #92939B;
+    color: var(--eyebrow);
     font-family: Arial, sans-serif;
     font-size: 11px;
-    letter-spacing: 5px;
-    margin-bottom: 35px;
+    letter-spacing: 6px;
+    margin-bottom: 45px;
+
+    transition: color 1.2s ease;
 }
 
 /* MAIN HEADING */
 
 h1 {
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(32px, 5vw, 64px);
     font-weight: normal;
-    margin-bottom: 65px;
-    color: #E7E3DC;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    color: var(--text);
+
+    transition: color 1.2s ease;
 }
 
 /* SUBTITLE */
 
 .subtitle {
     font-family: Arial, sans-serif;
-    font-size: 18px;
-    color: #92939B;
-    letter-spacing: 0.5px;
-    margin-top: -45px;
-    margin-bottom: 55px;
+    font-size: clamp(13px, 2vw, 17px);
+    color: var(--muted);
+    letter-spacing: 0.4px;
+    margin-bottom: 85px;
+
+    transition: color 1.2s ease;
 }
 
 /* COUNTER */
@@ -61,57 +105,105 @@ h1 {
 .counter {
     display: flex;
     justify-content: center;
-    gap: clamp(15px, 4vw, 55px);
+    gap: clamp(20px, 5vw, 75px);
     flex-wrap: wrap;
 }
 
 .time-unit {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+    min-width: 100px;
 }
 
 .time-unit span:first-child {
-    font-size: clamp(35px, 7vw, 65px);
+    font-size: clamp(38px, 7vw, 72px);
     font-weight: normal;
-    color: #C9B99C;
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
+
+    transition: color 1.2s ease;
 }
 
 .label {
     font-family: Arial, sans-serif;
     font-size: 10px;
     letter-spacing: 3px;
-    color: #777C86;
+    color: var(--muted);
+
+    transition: color 1.2s ease;
 }
 
-hr {
-    margin-top: 2rem;
-    border-radius: 50%;
+/* DECORATIVE DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 65px;
+    margin-bottom: 65px;
+    color: var(--accent);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+}
+
+.divider span {
+    font-size: 23px;
 }
 
 /* LAST PUBLICATION DATE */
 
 .last-post {
-    margin-top: 65px;
     font-family: Arial, sans-serif;
     font-size: 12px;
-    color: #777C86;
+    color: var(--muted);
     letter-spacing: 1px;
+
+    transition: color 1.2s ease;
+}
+
+/* ERU THEME DETAILS */
+
+body.eru-mode .eyebrow {
+    letter-spacing: 7px;
+}
+
+body.eru-mode .divider span {
+    font-size: 27px;
 }
 
 /* MOBILE ADJUSTMENTS */
 
-@media (max-width: 500px) {
-    h1 {
-        margin-bottom: 45px;
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .eyebrow {
+        margin-bottom: 35px;
+    }
+
+    .subtitle {
+        margin-bottom: 60px;
     }
 
     .counter {
-        gap: 25px 20px;
+        gap: 30px 15px;
     }
 
-    .last-post {
-        margin-top: 45px;
+    .time-unit {
+        min-width: 110px;
+    }
+
+    .divider {
+        margin-top: 50px;
+        margin-bottom: 50px;
     }
 }
