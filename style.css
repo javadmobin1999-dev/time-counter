@@ -43,17 +43,11 @@ body.eru-mode {
     --line: rgba(216, 189, 124, 0.55);
 
     background:
-        radial-gradient(
-            ellipse at 50% 20%,
-            rgba(91, 126, 79, 0.35),
-            transparent 65%
-        ),
-        radial-gradient(
-            ellipse at 90% 85%,
-            rgba(177, 145, 75, 0.12),
-            transparent 45%
-        ),
-        #102F25;
+    linear-gradient(
+        rgba(10, 35, 27, 0.25),
+        rgba(10, 35, 27, 0.45)
+    ),
+    url("eru-background.webp") center center / cover no-repeat fixed;
 }
 
 /* MAIN CONTAINER */
@@ -136,12 +130,15 @@ h1 {
 
 /* DECORATIVE DIVIDER */
 
+/* DECORATIVE DIVIDER */
+
 .divider {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 65px;
-    margin-bottom: 65px;
+    gap: 20px;
+    width: 65%;
+    max-width: 650px;
+    margin: 65px auto;
     color: var(--accent);
 }
 
@@ -150,11 +147,20 @@ h1 {
     content: "";
     height: 1px;
     flex: 1;
-    background: var(--line);
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--line),
+        var(--accent),
+        var(--line),
+        transparent
+    );
 }
 
 .divider span {
-    font-size: 23px;
+    font-size: 26px;
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(216, 189, 124, 0.5);
 }
 
 /* LAST PUBLICATION DATE */
