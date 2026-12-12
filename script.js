@@ -47,7 +47,7 @@ function updateTheme() {
 
         eyebrowElement.textContent = "ERU REIGNS";
         headlineElement.textContent =
-            "Light of Eärendil shines upon Middle-Earth";
+            "Light of Eärendil shines upon Middle&#8209;earth";
 
         document.title = "Eru Reigns";
         themeColor.setAttribute("content", "#102F25");
