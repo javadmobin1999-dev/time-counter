@@ -78,7 +78,7 @@ h1 {
     line-height: 1.25;
     margin-bottom: 18px;
     color: var(--text);
-
+    text-wrap: balance;
     transition: color 1.2s ease;
 }
 
